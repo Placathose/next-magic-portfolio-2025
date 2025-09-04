@@ -35,3 +35,37 @@ export function formatDate(date: string) {
     return `${fullDate} (${yearsAgo}y ago)`;
   }
 }
+
+export function extractHeadingsFromHTML(html: string): Array<{
+  id: string;
+  text: string;
+  level: number;
+}> {
+  const headings: Array<{ id: string; text: string; level: number }> = [];
+  
+  // Create a temporary DOM element to parse the HTML
+  const tempDiv = document.createElement('div');
+  tempDiv.innerHTML = html;
+  
+  // Find all heading elements (h1-h6)
+  const headingElements = tempDiv.querySelectorAll('h1, h2, h3, h4, h5, h6');
+  
+  headingElements.forEach((element) => {
+    const tagName = element.tagName.toLowerCase();
+    const level = parseInt(tagName.charAt(1));
+    const text = element.textContent?.trim() || '';
+    
+    // Generate an ID if none exists
+    let id = element.id;
+    if (!id) {
+      id = text.toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      element.id = id;
+    }
+    
+    headings.push({ id, text, level });
+  });
+  
+  return headings;
+}
