@@ -121,16 +121,16 @@ export default async function BlogPost({ params }: PageProps) {
 
         <aside className="hidden lg:block w-[350px] flex-shrink-0 p-6 lg:p-10 bg-muted/60 dark:bg-muted/20">
           <div className="sticky top-20 space-y-8">
-            <AuthorCard author={getAuthor("bruce")} />
+            {/* <AuthorCard author={getAuthor("bruce")} /> */}
             <div className="border border-border rounded-lg p-6 bg-card">
               <TableOfContentsWrapper htmlContent={post.source} />
             </div>
-            <PromoContent variant="desktop" />
+            {/* <PromoContent variant="desktop" /> */}
           </div>
         </aside>
       </div>
 
-      <TableOfContentsWrapper htmlContent={post.source} />
+      {/* <TableOfContentsWrapper htmlContent={post.source} /> */}
     </div>
   );
 }
